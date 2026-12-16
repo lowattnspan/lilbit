@@ -6,8 +6,9 @@ Samsung's LittleBit ([NeurIPS 2025](https://arxiv.org/abs/2506.13771)) and Littl
 ([ICML 2026](https://arxiv.org/abs/2603.00042)) store each weight matrix of a language model as two thin matrices of
 +1 and -1 plus three small vectors of scales, which gets a model down to between 1 and 0.1 bits per weight. The
 [official code](https://github.com/SamsungLabs/LittleBit) trains and evaluates these models, but to run one it unpacks
-the signs back into ordinary dense matrices, so the memory saving disappears the moment the model loads. There was no
-llama.cpp or Ollama support. lilbit runs the packed bits directly.
+the signs back into ordinary dense matrices, so the memory saving disappears the moment the model loads. lilbit runs
+the packed bits directly. It is the small, readable version: one C file of about 900 lines with no dependencies, which
+you can read in an evening. If you want speed on a GPU, the projects under "Related work" are faster.
 
 ```
 $ make
@@ -39,10 +40,10 @@ byte-level BPE tokenizer written in C, greedy or top-p sampling, a thread pool t
 the roughly thousand small parallel steps of each token, and a model file that is memory-mapped, so loading takes
 milliseconds.
 
-One addition of mine on top of LittleBit: the checkpoint keeps the input embedding table and the output layer in
-bfloat16, and those two tables are 2.49 GB of the 2.98 GB file. All 36 transformer layers together are 0.49 GB.
-`convert.py --embed q8 --lm-head q8` stores both tables as 8-bit rows with one scale per row, which brings the whole
-model to 1.74 GB and still picks the same top token as the reference at every checked position.
+The checkpoint keeps the input embedding table and the output layer in bfloat16, and those two tables are 2.49 GB of
+the 2.98 GB file; all 36 transformer layers together are 0.49 GB. Like the llama.cpp patches below, lilbit can shrink
+them: `convert.py --embed q8 --lm-head q8` stores both tables as 8-bit rows with one scale per row, which brings the
+whole model to 1.74 GB and still picks the same top token as the reference at every checked position.
 
 ## Is it right?
 
@@ -109,6 +110,19 @@ thinking off), `--threads`, `--ctx`, `--exact`, `--print-ids`, `--dump-logits FI
 
 The C file builds on macOS and Linux. The fast kernels are for ARM (NEON, and half precision where the CPU has it,
 which is every Apple Silicon Mac and recent phone); other CPUs get a plain C fallback that is correct but slow.
+
+## Related work
+
+Better Stack's short on LittleBit (November 2026) ended by saying the method needed a proper runtime. Since then:
+
+- [luben93/littlebit-llamacpp](https://github.com/luben93/littlebit-llamacpp), [GeniusDevam/littlebit-gguf](https://github.com/GeniusDevam/littlebit-gguf),
+  [ScarionWorkspace/littlebit-gguf](https://github.com/ScarionWorkspace/littlebit-gguf) and
+  [Cybertiron/llama.cpp-littlebit](https://github.com/Cybertiron/llama.cpp-littlebit) run LittleBit models in llama.cpp
+  (and Ollama) through its existing 1-bit `Q1_0` type, on CPU and GPU.
+- [mlx-littlebit](https://pypi.org/project/mlx-littlebit/) runs them on Apple GPUs through MLX with a Metal kernel.
+- [GopherLLM](https://github.com/SimonWaldherr/GopherLLM/blob/main/docs/littlebit.md) runs them in Go.
+
+lilbit is not faster than those. Its point is size: the whole runtime, tokenizer included, is one file you can read.
 
 ## What is not done
 
