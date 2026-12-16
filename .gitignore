@@ -1,0 +1,10 @@
+models/
+lilbit
+bench/kernel_bench
+bench/par_bench
+bench/par_xor
+bench/f16_bench
+.venv/
+__pycache__/
+*.f32
+99_Archives/

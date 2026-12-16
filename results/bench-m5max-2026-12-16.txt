@@ -1,0 +1,11 @@
+== qwen3-8b-0.55.lbit 
+The capital of France is Paris, and the city is the capital of the French Republic. The capital is located in the French Riviera, which is the French Riviera, the French Riviera, and the French Riviera. The capital is located in the French Riviera, which is the French Riviera, and the French Riviera.lilbit: load 0.02 s | prompt 5 tok in 0.16 s (32.1 tok/s) | generated 64 tok in 4.68 s (13.7 tok/s) | peak memory 1.77 GB
+== qwen3-8b-0.55.lbit --exact
+The capital of France is Paris, and the city is the capital of the French Republic. The capital is located in the French Riviera, which is the French Riviera, the French Riviera, and the French Riviera. The capital is located in the French Riviera, which is the French Riviera, and the French Riviera.lilbit: load 0.04 s | prompt 5 tok in 0.59 s (8.5 tok/s) | generated 64 tok in 9.82 s (6.5 tok/s) | peak memory 1.77 GB
+== qwen3-8b-0.55-q8ends.lbit 
+The capital of France is Paris, and the city is the capital of the French Republic. The capital of France is Paris, and the city is the capital of the French Republic. The capital of France is Paris, and the city is the capital of the French Republic. The capital of France is Paris, and the city is the capital of thelilbit: load 0.05 s | prompt 5 tok in 0.31 s (16.1 tok/s) | generated 64 tok in 5.20 s (12.3 tok/s) | peak memory 1.15 GB
+== qwen3-8b-0.55-q8ends.lbit --exact
+The capital of France is Paris, and the city is the capital of the French Republic. The capital of France is Paris, and the city is the capital of the French Republic. The capital of France is Paris, and the city is the capital of the French Republic. The capital of France is Paris, and the city is the capital of thelilbit: load 0.04 s | prompt 5 tok in 0.69 s (7.2 tok/s) | generated 64 tok in 8.40 s (7.6 tok/s) | peak memory 1.15 GB
+ 4:00  up 12:59, 1 user, load averages: 53.98 35.30 23.81
+Apple M5 Max
+18

@@ -1,0 +1,8 @@
+# convert.py and check.py only; lilbit itself needs a C compiler and nothing else
+numpy
+safetensors
+torch==2.8.0
+tokenizers
+# check.py runs SamsungLabs/LittleBit's loader, which pins this transformers version
+transformers==4.51.3
+accelerate
